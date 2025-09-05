@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Valorização da Carreira de TI - Governo do Tocantins</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F8FF;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flowchart-step {
+            border: 2px solid #90E0EF;
+            background-color: #CAF0F8;
+            color: #0077B6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            color: #0096C7;
+            align-self: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-[#0077B6] text-white p-8 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-shadow">Proposta de Valorização e Reestruturação</h1>
+        <p class="text-xl md:text-2xl mt-2 font-light">Carreira de Tecnologia da Informação do Poder Executivo do Tocantins</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="cenario-atual" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#0077B6] mb-4 border-b-2 border-[#90E0EF] pb-2">O Cenário Atual: Um Talento Estratégico Desvalorizado</h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    A Tecnologia da Informação é a espinha dorsal da administração pública moderna, essencial para a eficiência, transparência e inovação dos serviços ao cidadão. No entanto, a estrutura de carreira atual dos profissionais de TI do Poder Executivo do Tocantins não reflete essa importância estratégica, resultando em uma defasagem salarial crítica que compromete a capacidade do Estado de atrair e, principalmente, reter seus talentos.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 text-center">
+                    <div class="bg-[#CAF0F8] p-6 rounded-lg shadow-inner">
+                        <p class="text-lg font-medium text-[#0077B6]">Salário Inicial Médio (Analista)</p>
+                        <p class="text-4xl font-bold text-[#0077B6]">R$ 4.550,00</p>
+                        <p class="text-sm text-gray-600">Valor bruto inicial para um profissional de nível superior, incompatível com o mercado.</p>
+                    </div>
+                    <div class="bg-[#CAF0F8] p-6 rounded-lg shadow-inner">
+                        <p class="text-lg font-medium text-[#0077B6]">Tempo para Atingir o Topo</p>
+                        <p class="text-4xl font-bold text-[#0077B6]">+20 Anos</p>
+                        <p class="text-sm text-gray-600">Uma progressão lenta e com baixos incrementos, desestimulando o desenvolvimento a longo prazo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analise-comparativa" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#0077B6] mb-4 border-b-2 border-[#90E0EF] pb-2">Análise Comparativa de Remuneração</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    A discrepância salarial torna-se evidente quando comparamos a remuneração dos profissionais de TI do Executivo com outros poderes dentro do próprio estado e com a realidade nacional. O Tocantins está perdendo competitividade e, consequentemente, seus profissionais mais qualificados.
+                </p>
+                <div class="mb-8">
+                     <h3 class="text-2xl font-semibold text-center text-gray-700 mb-4">Salário Inicial (Nível Superior - Analista de TI)</h3>
+                    <div class="chart-container">
+                        <canvas id="salarioInicialChart"></canvas>
+                    </div>
+                     <p class="text-center text-sm text-gray-600 mt-2">Este gráfico demonstra a severa defasagem do salário inicial no Poder Executivo do Tocantins em comparação com outros entes públicos, tornando a retenção de talentos um desafio crítico.</p>
+                </div>
+                <div class="mt-12">
+                    <h3 class="text-2xl font-semibold text-center text-gray-700 mb-4">Projeção de Carreira (Remuneração ao Longo de 10 Anos)</h3>
+                    <div class="chart-container">
+                        <canvas id="progressaoCarreiraChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-2">A curva de progressão atual é achatada, oferecendo pouco incentivo financeiro para o desenvolvimento e permanência do servidor, em contraste com a média de outros estados.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="custo-de-vida" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#0077B6] mb-4 border-b-2 border-[#90E0EF] pb-2">Impacto do Custo de Vida em Palmas</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    A remuneração atual não apenas é baixa em termos comparativos, mas também é corroída pelo custo de vida na capital, Palmas. Despesas essenciais consomem a maior parte do salário inicial, limitando o poder de compra e a qualidade de vida dos servidores.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="chart-container" style="height:300px; max-width:300px;">
+                        <canvas id="custoVidaChart"></canvas>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <div class="mb-4 bg-[#CAF0F8] p-4 rounded-lg shadow-inner">
+                            <p class="text-lg font-medium text-[#0077B6]">Moradia (Aluguel Médio)</p>
+                            <p class="text-3xl font-bold text-[#0077B6]">~ R$ 1.800,00</p>
+                        </div>
+                        <div class="bg-[#ADE8F4] p-4 rounded-lg shadow-inner">
+                            <p class="text-lg font-medium text-[#0077B6]">Despesas Básicas (Alimentação, Transporte, etc.)</p>
+                            <p class="text-3xl font-bold text-[#0077B6]">~ R$ 1.500,00</p>
+                        </div>
+                    </div>
+                </div>
+                 <p class="text-center text-sm text-gray-600 mt-4">O gráfico ilustra que mais de 70% do salário inicial de um analista é comprometido apenas com despesas essenciais, demonstrando a insuficiência da remuneração atual.</p>
+            </div>
+        </section>
+
+        <section id="fundamentacao" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#0077B6] mb-4 border-b-2 border-[#90E0EF] pb-2">Fundamentação para a Mudança</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    A reestruturação da carreira de TI é mais do que uma necessidade, é uma obrigação legal e estratégica do Estado. Ela se ampara nos princípios constitucionais da <strong class="text-[#0096C7]">Isonomia</strong> (Art. 5º e 37, X, CF/88), buscando paridade com carreiras de atribuições semelhantes, e da <strong class="text-[#0096C7]">Eficiência</strong> (Art. 37, caput, CF/88), que só é alcançada com um corpo técnico qualificado, motivado e permanente. A evasão de talentos gera um ciclo vicioso que prejudica diretamente a qualidade do serviço público.
+                </p>
+                <h3 class="text-2xl font-semibold text-center text-gray-700 my-6">O Ciclo Vicioso da Desvalorização</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <div class="flowchart-step">Baixos Salários</div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step">Evasão de Talentos</div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step">Dificuldade de Recrutamento</div>
+                     <div class="flowchart-arrow hidden md:block">➔</div>
+                    <div class="flowchart-step mt-4 md:mt-0">Sobrecarga da Equipe</div>
+                     <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step mt-4 md:mt-0">Queda na Qualidade dos Serviços</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proposta" class="mb-12">
+            <div class="bg-gradient-to-br from-[#0077B6] to-[#00B4D8] rounded-lg shadow-xl p-6 md:p-8 text-white">
+                <h2 class="text-4xl font-extrabold text-shadow mb-6 text-center">Proposta do Novo Plano de Carreira e Remuneração (PCR)</h2>
+                <p class="text-xl text-center font-light mb-8">
+                    Propomos uma estrutura moderna, competitiva e que valoriza o mérito, alinhada às melhores práticas do setor público. O objetivo é criar um ambiente atrativo que transforme o Tocantins em um polo de excelência em tecnologia governamental.
+                </p>
+                <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Tabela Salarial Proposta - Nível Superior (Analista)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-center text-white">
+                            <thead class="bg-white/30">
+                                <tr>
+                                    <th class="p-3 font-semibold tracking-wide">Classe</th>
+                                    <th class="p-3 font-semibold tracking-wide">Nível 1</th>
+                                    <th class="p-3 font-semibold tracking-wide">Nível 2</th>
+                                    <th class="p-3 font-semibold tracking-wide">Nível 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-white/20">
+                                    <td class="p-3 font-bold">A (Inicial)</td>
+                                    <td class="p-3">R$ 7.500,00</td>
+                                    <td class="p-3">R$ 8.100,00</td>
+                                    <td class="p-3">R$ 8.748,00</td>
+                                </tr>
+                                <tr class="border-b border-white/20">
+                                    <td class="p-3 font-bold">B</td>
+                                    <td class="p-3">R$ 9.447,84</td>
+                                    <td class="p-3">R$ 10.203,67</td>
+                                    <td class="p-3">R$ 11.019,96</td>
+                                </tr>
+                                <tr class="border-b border-white/20">
+                                    <td class="p-3 font-bold">C</td>
+                                    <td class="p-3">R$ 11.901,56</td>
+                                    <td class="p-3">R$ 12.853,68</td>
+                                    <td class="p-3">R$ 13.881,98</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold">D (Final)</td>
+                                    <td class="p-3">R$ 14.994,09</td>
+                                    <td class="p-3">R$ 16.193,62</td>
+                                    <td class="p-3">R$ 17.489,11</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-center text-sm mt-4 text-gray-200">Progressão por mérito e tempo de serviço a cada 3 anos.</p>
+                </div>
+
+                <div class="mt-8">
+                     <h3 class="text-2xl font-bold text-center mb-4">Salário Inicial: Proposta vs. Atual</h3>
+                    <div class="chart-container" style="max-width: 600px;">
+                        <canvas id="propostaChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0077B6] text-white text-center p-6 mt-8">
+        <p class="font-bold text-xl">Investir no servidor de TI é investir na modernização e eficiência do Tocantins.</p>
+        <p class="mt-1">Uma proposta para um serviço público de excelência.</p>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            const charLimit = 16;
+            return labels.map(label => {
+                if (typeof label === 'string' && label.length > charLimit) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length > charLimit) {
+                            lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    });
+                    lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            });
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            }
+            return label;
+        };
+
+        const sharedChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#374151',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#0077B6',
+                    titleFont: {
+                        size: 16,
+                        weight: 'bold'
+                    },
+                    bodyFont: {
+                        size: 14
+                    },
+                    padding: 10,
+                    cornerRadius: 5
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#4B5563',
+                        font: {
+                            size: 12
+                        },
+                        callback: function(value) {
+                            return 'R$ ' + new Intl.NumberFormat('pt-BR').format(value);
+                        }
+                    },
+                    grid: {
+                        color: '#E5E7EB'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#4B5563',
+                        font: {
+                            size: 12
+                        }
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        const salarioInicialLabels = ['Executivo TO (Atual)', 'Outros Poderes TO', 'Média Outros Estados', 'Governo Federal'];
+        const salarioInicialData = {
+            labels: processLabels(salarioInicialLabels),
+            datasets: [{
+                label: 'Salário Inicial Bruto (R$)',
+                data: [4550, 9500, 8200, 12500],
+                backgroundColor: ['#48CAE4', '#00B4D8', '#0096C7', '#0077B6'],
+                borderColor: ['#90E0EF', '#48CAE4', '#00B4D8', '#0096C7'],
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        };
+        new Chart(document.getElementById('salarioInicialChart'), {
+            type: 'bar',
+            data: salarioInicialData,
+            options: { ...sharedChartOptions, plugins: { ...sharedChartOptions.plugins, legend: { display: false } } }
+        });
+
+        const progressaoLabels = ['Ano 0', 'Ano 2', 'Ano 4', 'Ano 6', 'Ano 8', 'Ano 10'];
+        const progressaoCarreiraData = {
+            labels: processLabels(progressaoLabels),
+            datasets: [
+                {
+                    label: 'Carreira Atual - Executivo TO',
+                    data: [4550, 4850, 5200, 5500, 5900, 6300],
+                    borderColor: '#48CAE4',
+                    backgroundColor: 'rgba(72, 202, 228, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'Média Outros Estados',
+                    data: [8200, 9100, 10000, 11500, 12800, 14000],
+                    borderColor: '#0077B6',
+                    backgroundColor: 'rgba(0, 119, 182, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }
+            ]
+        };
+        new Chart(document.getElementById('progressaoCarreiraChart'), {
+            type: 'line',
+            data: progressaoCarreiraData,
+            options: sharedChartOptions
+        });
+
+        const custoVidaData = {
+            labels: ['Moradia e Despesas Básicas', 'Renda Disponível'],
+            datasets: [{
+                data: [3300, 1250],
+                backgroundColor: ['#0096C7', '#CAF0F8'],
+                borderColor: '#FFFFFF',
+                borderWidth: 4,
+                hoverOffset: 4
+            }]
+        };
+        new Chart(document.getElementById('custoVidaChart'), {
+            type: 'doughnut',
+            data: custoVidaData,
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#374151',
+                            font: { size: 14 }
+                        }
+                    },
+                    tooltip: {
+                         callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    const value = context.parsed;
+                                    const total = context.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(2) + '%';
+                                    label += 'R$ ' + new Intl.NumberFormat('pt-BR').format(value) + ` (${percentage})`;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        const propostaLabels = ['Salário Inicial Atual', 'Salário Inicial Proposto'];
+        const propostaData = {
+            labels: processLabels(propostaLabels),
+            datasets: [{
+                label: 'Comparativo Salarial (R$)',
+                data: [4550, 7500],
+                backgroundColor: ['#ADE8F4', '#00B4D8'],
+                borderColor: ['#90E0EF', '#0096C7'],
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        };
+        new Chart(document.getElementById('propostaChart'), {
+            type: 'bar',
+            data: propostaData,
+            options: {
+                ...sharedChartOptions,
+                plugins: { ...sharedChartOptions.plugins, legend: { display: false } },
+                scales: {
+                    ...sharedChartOptions.scales,
+                    x: {
+                        ticks: {
+                            ...sharedChartOptions.scales.x.ticks,
+                            color: '#FFFFFF',
+                            font: { size: 14 }
+                        },
+                         grid: { display: false }
+                    },
+                    y: {
+                        ticks: {
+                             ...sharedChartOptions.scales.y.ticks,
+                             color: '#FFFFFF'
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
